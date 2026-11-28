@@ -22,7 +22,7 @@ interface GithubApiService {
         @Path("username") userName: String
     ): GitHubProfileDto
 
-    @GET("users/{username}/repo")
+    @GET("users/{username}/repos")
     suspend fun getUserRepo(
         @Path("username") userName: String
     ): List<GitHubRepoDto>
