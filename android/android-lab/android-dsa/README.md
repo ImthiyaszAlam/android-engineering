@@ -18,6 +18,90 @@ The pack contains 60 distinct problem prompts. Use the revision slots to revisit
 - `Solution/` — 60 empty Java files (`.java`) with matching class-name filenames. Write your own implementations here.
 - `README.md` — preparation plan and readiness checklist.
 
+## 2. Solving order
+
+Solve the problems in this order. The sequence builds fundamentals first, then introduces reusable patterns and more complex data structures.
+
+### Week 1 — Arrays and Strings
+
+1. `SecondLargest`
+2. `ContainsDuplicate`
+3. `MoveZeroes`
+4. `BestTimeToBuySellStock`
+5. `MaximumSubarray`
+6. `ProductExceptSelf`
+7. `RotateArray`
+8. `MergeIntervals`
+9. `ValidPalindrome`
+10. `ValidAnagram`
+11. `FirstUniqueCharacter`
+12. `LongestCommonPrefix`
+
+### Week 2 — HashMap, HashSet and Two Pointers
+
+13. `GroupAnagrams`
+14. `TwoSum`
+15. `TopKFrequentElements`
+16. `SubarraySumEqualsK`
+17. `LongestConsecutiveSequence`
+18. `IsomorphicStrings`
+19. `TwoSumSorted`
+20. `ThreeSum`
+21. `ContainerWithMostWater`
+22. `RemoveDuplicatesSortedArray`
+
+### Week 3 — Sliding Window and Binary Search
+
+23. `MaximumAverageSubarray`
+24. `MinimumSizeSubarraySum`
+25. `PermutationInString`
+26. `FruitIntoBaskets`
+27. `BinarySearch`
+28. `FirstAndLastPosition`
+29. `SearchRotatedSortedArray`
+30. `FindMinimumRotatedArray`
+
+### Week 4 — Sorting, Stack, Queue and Linked List
+
+31. `SortColors`
+32. `KthLargestElement`
+33. `MeetingRooms`
+34. `ValidParentheses`
+35. `DailyTemperatures`
+36. `ImplementQueueUsingStacks`
+37. `NextGreaterElement`
+38. `ReverseLinkedList`
+39. `LinkedListCycle`
+40. `MiddleOfLinkedList`
+41. `MergeTwoSortedLists`
+
+### Week 5 — Recursion, Backtracking and Trees
+
+42. `FibonacciNumber`
+43. `Subsets`
+44. `CombinationSum`
+45. `MaximumDepthBinaryTree`
+46. `BinaryTreeLevelOrder`
+47. `ValidateBinarySearchTree`
+48. `InvertBinaryTree`
+49. `LowestCommonAncestorBST`
+
+### Week 6 — Greedy, Dynamic Programming and Revision
+
+50. `JumpGame`
+51. `AssignCookies`
+52. `ClimbingStairs`
+53. `HouseRobber`
+54. `CoinChange`
+55. `MajorityElement`
+56. `FindPeakElement`
+57. `ProductOfArrayExceptSelfRevision`
+58. `LongestRepeatingCharacterReplacement`
+59. `KthSmallestInBST`
+60. `LongestSubstringWithoutRepeating`
+
+**Revision rule:** After completing the 60 problems, re-solve the 10 problems that took the most time or required hints. Do not just reread the solutions—start from a blank file.
+
 ## 3. Must-know patterns
 
 | Pattern | What to recognize | Representative problems |
@@ -50,7 +134,7 @@ The pack contains 60 distinct problem prompts. Use the revision slots to revisit
 - [ ] Backtracking: recursion tree and undoing choices.
 - [ ] Greedy and DP: explain why the choice/transition is correct.
 
-## 5. Suggested preparation timeline
+## 4. Suggested preparation timeline
 
 | Week | Focus | Goal |
 |---|---|---|
@@ -63,7 +147,7 @@ The pack contains 60 distinct problem prompts. Use the revision slots to revisit
 
 Suggested daily routine: solve one new problem, explain the approach aloud, implement it without copying, and record the time/space complexity. On revision days, re-solve previously attempted problems from a blank file.
 
-## 6. When are you interview-ready?
+## 5. When are you interview-ready?
 
 Use this checklist honestly:
 
