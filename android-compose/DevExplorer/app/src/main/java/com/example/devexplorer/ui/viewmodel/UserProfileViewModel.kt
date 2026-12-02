@@ -2,6 +2,7 @@ package com.example.devexplorer.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.devexplorer.data.repository.ProfileRepository
 import com.example.devexplorer.data.repository.UserRepository
 import com.example.devexplorer.ui.state.ProfileUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -14,12 +15,14 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class UserProfileViewModel @Inject constructor(private val userRepository: UserRepository) :
+class UserProfileViewModel @Inject constructor(
+    private val userRepository: UserRepository,
+    private val profileRepository: ProfileRepository
+) :
     ViewModel() {
 
     private val _uiState = MutableStateFlow(ProfileUiState())
     val state: StateFlow<ProfileUiState> = _uiState.asStateFlow()
-
 
 
     fun loadUserProfile(userName: String) {
@@ -59,6 +62,30 @@ class UserProfileViewModel @Inject constructor(private val userRepository: UserR
                 }
             }
         }
+    }
+
+    fun loadProfileActivity(userName: String) {
+
+        viewModelScope.launch {
+
+            _uiState.update { it.copy(isLoading = true) }
+            try {
+
+                val response = profileRepository.getProfileActivity(userName)
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        profileActivity = response
+                    )
+                }
+
+            } catch (e: Exception) {
+                _uiState.update {
+                    it.copy(isLoading = false, error = e.message ?: "Something went wrong !")
+                }
+            }
+        }
+
     }
 
 }

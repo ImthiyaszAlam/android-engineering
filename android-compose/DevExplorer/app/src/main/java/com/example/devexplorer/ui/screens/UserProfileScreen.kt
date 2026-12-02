@@ -28,7 +28,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
+import com.example.devexplorer.data.remote.dto.GitHubEventDto
 import com.example.devexplorer.data.remote.dto.GitHubProfileDto
+import com.example.devexplorer.data.remote.dto.GitHubRepoDto
 import com.example.devexplorer.ui.viewmodel.UserProfileViewModel
 import com.example.devexplorer.util.ProfileTab
 
@@ -42,6 +44,7 @@ fun UserProfileScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val profile = state.profile
     val repos = state.repos
+    val profileDto = state.profileActivity
     var selectedTab by remember { mutableStateOf(ProfileTab.OVERVIEW) }
 
 
@@ -76,7 +79,7 @@ fun UserProfileScreen(
                     Tab(
                         selected = selectedTab == tab,
                         onClick = { selectedTab = tab },
-                        text = { Text(selectedTab.title) }
+                        text = { Text(tab.title) }
                     )
                 }
             }
@@ -84,9 +87,9 @@ fun UserProfileScreen(
 
             when (selectedTab) {
 
-                ProfileTab.OVERVIEW -> OverViewScreen(selectedTab.toString())
-                ProfileTab.REPOSITORIES -> RepositoryScreen(selectedTab.toString())
-                ProfileTab.ACTIVITY -> ActivityScreen(selectedTab.toString())
+                ProfileTab.OVERVIEW -> OverViewScreen(profile)
+                ProfileTab.REPOSITORIES -> RepositoryScreen(repos)
+                ProfileTab.ACTIVITY -> ActivityScreen(state.profileActivity)
             }
 
             LazyColumn(modifier = Modifier.weight(1f)) {

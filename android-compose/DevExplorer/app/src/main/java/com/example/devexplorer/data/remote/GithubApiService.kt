@@ -1,5 +1,6 @@
 package com.example.devexplorer.data.remote
 
+import com.example.devexplorer.data.remote.dto.GitHubEventDto
 import com.example.devexplorer.data.remote.dto.GitHubProfileDto
 import com.example.devexplorer.data.remote.dto.GitHubRepoDto
 import com.example.devexplorer.data.remote.dto.GitHubUserDto
@@ -26,6 +27,11 @@ interface GithubApiService {
     suspend fun getUserRepo(
         @Path("username") userName: String
     ): List<GitHubRepoDto>
+
+    @GET("users/{username}/events/public")
+    suspend fun getProfileActivity(
+        @Path("username") userName: String
+    ): List<GitHubEventDto>
 
 
 }
