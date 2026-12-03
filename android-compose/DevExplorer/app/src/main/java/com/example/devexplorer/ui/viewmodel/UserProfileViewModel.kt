@@ -29,7 +29,10 @@ class UserProfileViewModel @Inject constructor(
 
         viewModelScope.launch {
             _uiState.update {
-                it.copy(isLoading = true)
+                it.copy(
+                    isProfileLoading = true,
+                    profileError = null
+                )
             }
 
             try {
@@ -47,6 +50,7 @@ class UserProfileViewModel @Inject constructor(
 
                 _uiState.update {
                     it.copy(
+                        isProfileLoading = false,
                         profile = profile,
                         repos = repos
                     )
@@ -55,8 +59,8 @@ class UserProfileViewModel @Inject constructor(
             } catch (e: Exception) {
                 _uiState.update {
                     it.copy(
-                        isLoading = false,
-                        error = e.message ?: "Something went wrong !"
+                        isProfileLoading = false,
+                        profileError = e.message ?: "Something went wrong !"
                     )
 
                 }
@@ -64,28 +68,5 @@ class UserProfileViewModel @Inject constructor(
         }
     }
 
-    fun loadProfileActivity(userName: String) {
-
-        viewModelScope.launch {
-
-            _uiState.update { it.copy(isLoading = true) }
-            try {
-
-                val response = profileRepository.getProfileActivity(userName)
-                _uiState.update {
-                    it.copy(
-                        isLoading = false,
-                        profileActivity = response
-                    )
-                }
-
-            } catch (e: Exception) {
-                _uiState.update {
-                    it.copy(isLoading = false, error = e.message ?: "Something went wrong !")
-                }
-            }
-        }
-
-    }
 
 }
