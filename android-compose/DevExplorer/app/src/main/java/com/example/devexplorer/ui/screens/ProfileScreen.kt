@@ -74,7 +74,7 @@ fun UserProfileScreen(
             when (selectedTab) {
 
                 ProfileTab.OVERVIEW -> if (state.isProfileLoading) {
-                    CircularProgressIndicator(modifier = Modifier.align(Alignment.CenterHorizontally))
+                    CircularProgressIndicator()
                 } else if (state.profileError != null) {
                     Text(text = state.profileError!!)
                 } else {

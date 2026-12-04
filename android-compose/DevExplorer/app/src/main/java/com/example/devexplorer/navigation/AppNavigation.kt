@@ -9,6 +9,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.devexplorer.ui.screens.FollowScreens
 import com.example.devexplorer.ui.screens.UserProfileScreen
 import com.example.devexplorer.ui.screens.UserScreen
 
@@ -19,7 +20,7 @@ fun AppNavigation() {
 
     NavHost(
         navController = navController,
-        startDestination = Screen.Users.route
+        startDestination = Screen.Follow.route
     ) {
         composable(Screen.Users.route) {
             UserScreen(
@@ -27,6 +28,10 @@ fun AppNavigation() {
                     navController.navigate(Screen.Profile.createRoute(userName))
                 }
             )
+        }
+
+        composable(Screen.Follow.route) {
+            FollowScreens()
         }
 
 
