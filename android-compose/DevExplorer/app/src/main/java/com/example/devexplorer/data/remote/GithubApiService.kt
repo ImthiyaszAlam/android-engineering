@@ -34,4 +34,15 @@ interface GithubApiService {
     ): List<GitHubEventDto>
 
 
+    @GET("users/{username}/followers")
+    suspend fun getFollowers(
+        @Path("username") userName: String
+    ): List<GitHubUserDto>
+
+    @GET("users/{username}/following")
+    suspend fun getFollowing(
+        @Path("username") userName: String
+    ): List<GitHubUserDto>
+
+
 }
