@@ -52,4 +52,10 @@ class NetworkModule {
         return retrofit.create(GithubApiService::class.java)
     }
 
+    @Provides
+    @Singleton
+    fun provideFollowApi(retrofit: Retrofit): FollowApiService {
+
+    }
+
 }
