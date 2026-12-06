@@ -34,6 +34,22 @@ public class AbstractClasses {
     // TASK 2 (Intermediate): Create a class Circle extends Shape with name "Circle".
     // It takes a radius and computes area as Math.PI * radius * radius.
 
+    static class Circle extends Shape {
+
+        private double side;
+
+        protected Circle(double side) {
+           this.side = side;
+        }
+
+        @Override
+        double area() {
+            Math.PI * side * side;
+        }
+    
+        
+    }
+
     // TASK 3 (Intermediate): Add a final method describeAll(Shape[] shapes) inside Shape
     // that returns a String with info() of every shape, separated by new lines.
 
