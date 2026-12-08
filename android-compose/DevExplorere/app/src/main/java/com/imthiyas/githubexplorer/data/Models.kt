@@ -1,4 +1,11 @@
 package com.imthiyas.githubexplorer.data
 
-class Models {
-}
+data class Models(
+
+)
+
+data class SearchResponse(
+
+)
+
+data class RepoDto()
