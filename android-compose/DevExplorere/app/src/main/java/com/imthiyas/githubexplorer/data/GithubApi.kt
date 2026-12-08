@@ -1,4 +1,4 @@
 package com.imthiyas.githubexplorer.data
 
-class GithubApi {
+interface GithubApi {
 }
