@@ -71,5 +71,13 @@ dependencies {
 
     implementation("androidx.compose.material3:material3:1.4.0")
 
+    // ViewModel (lifecycle)
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.0")
+
+// Hilt + ViewModel integration
+    implementation("androidx.hilt:hilt-navigation-compose:1.4.0")
+
 
 }

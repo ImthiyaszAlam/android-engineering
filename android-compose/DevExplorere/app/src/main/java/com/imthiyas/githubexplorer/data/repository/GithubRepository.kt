@@ -8,7 +8,7 @@ interface GithubRepository {
 
     suspend fun search(
         query: String,
-        perPage: Int
+        perPage: Int=30
     ): SearchResponse
 
 
