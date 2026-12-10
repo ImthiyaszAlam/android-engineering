@@ -3,6 +3,7 @@ package com.imthiyas.e_commercecart.ui.viewmodel
 import androidx.lifecycle.ViewModel
 import com.imthiyas.e_commercecart.data.dto.CartItem
 import com.imthiyas.e_commercecart.data.dto.Product
+import com.imthiyas.e_commercecart.domain.CartPriceCalculator
 import com.imthiyas.e_commercecart.ui.state.CartUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -17,63 +18,72 @@ class CartViewModel : ViewModel() {
 
 
 
-    fun addToCart(product: Product) {
+    // Common function for updating cart and price summary
+    private fun updateCartItems(
+        transform: (List<CartItem>) -> List<CartItem>
+    ) {
         _uiState.update { currentState ->
-            val existing = currentState.cartItems.any {
-                it.product.id == product.id
-            }
+
+            val updatedItems = transform(currentState.cartItems)
 
             currentState.copy(
-                cartItems = if (existing) {
-                    currentState.cartItems.map { item ->
-                        if (item.product.id == product.id) {
-                            item.copy(quantity = item.quantity + 1)
-                        } else {
-                            item
-                        }
-                    }
-                } else {
-                    currentState.cartItems + CartItem(product, 1)
-                }
+                cartItems = updatedItems,
+                priceSummary = CartPriceCalculator.calculate(updatedItems)
             )
         }
     }
 
-    fun increaseQuantity(productId: Int) {
-        _uiState.update { currentState ->
-            currentState.copy(
-                cartItems = currentState.cartItems.map { item ->
-                    if (item.product.id == productId) {
+    // Add product or increase existing quantity
+    fun addToCart(product: Product) {
+        updateCartItems { items ->
+
+            if (items.any { it.product.id == product.id }) {
+                items.map { item ->
+                    if (item.product.id == product.id) {
                         item.copy(quantity = item.quantity + 1)
                     } else {
                         item
                     }
                 }
-            )
+            } else {
+                items + CartItem(product, 1)
+            }
         }
     }
 
+    // Increase quantity
+    fun increaseQuantity(productId: Int) {
+        updateCartItems { items ->
+            items.map { item ->
+                if (item.product.id == productId) {
+                    item.copy(quantity = item.quantity + 1)
+                } else {
+                    item
+                }
+            }
+        }
+    }
+
+    // Decrease quantity (minimum 1)
     fun decreaseQuantity(productId: Int) {
-        _uiState.update { currentState ->
-            currentState.copy(
-                cartItems = currentState.cartItems.map { item ->
-                    if (item.product.id == productId) {
-                        item.copy(quantity = (item.quantity - 1).coerceAtLeast(1))
-                    } else {
-                        item
-                    }
+        updateCartItems { items ->
+            items.map { item ->
+                if (item.product.id == productId) {
+                    item.copy(
+                        quantity = (item.quantity - 1).coerceAtLeast(1)
+                    )
+                } else {
+                    item
                 }
-            )
+            }
         }
     }
 
+    // Remove product
     fun removeFromCart(productId: Int) {
-        _uiState.update { currentState ->
-            currentState.copy(
-                cartItems = currentState.cartItems.filterNot { item ->
-                    item.product.id == productId
-                }
-            )
+        updateCartItems { items ->
+            items.filterNot { it.product.id == productId }
         }
     }
+
 }

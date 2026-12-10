@@ -61,6 +61,24 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.0")
 
+    // Unit testing
+    testImplementation("junit:junit:4.13.2")
+
+    // Kotlin Coroutines / StateFlow testing
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
+
+    // Mocking dependencies (use when needed)
+    testImplementation("io.mockk:mockk:1.13.17")
+
+    // ViewModel testing
+    testImplementation("androidx.arch.core:core-testing:2.2.0")
+
+    // Compose UI testing
+    androidTestImplementation(platform("androidx.compose:compose-bom:2026.02.01"))
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
+    implementation(kotlin("test"))
+    testImplementation("junit:junit:4.13.2")
 
 
 }
