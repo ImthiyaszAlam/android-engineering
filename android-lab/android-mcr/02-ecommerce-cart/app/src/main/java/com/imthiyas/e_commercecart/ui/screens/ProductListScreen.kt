@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.imthiyas.e_commercecart.data.dto.Product
+import com.imthiyas.e_commercecart.ui.components.ProductItem
 import com.imthiyas.e_commercecart.ui.viewmodel.CartViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -26,10 +27,22 @@ fun ProductListScreen(
     onCartClick: () -> Unit
 ) {
     val products = listOf(
-        Product(1, "Phone", 60_000L, "Smartphone", ""),
-        Product(2, "Headphones", 20_000L, "Wireless headphones", ""),
-        Product(3, "Keyboard", 15_000L, "Mechanical keyboard", ""),
-        Product(4, "Mouse", 8_000L, "Wireless mouse", "")
+        Product(
+            1, "Phone", 60_000L, "Smartphone",
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800"
+        ),
+        Product(
+            2, "Headphones", 20_000L, "Wireless headphones",
+            "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800"
+        ),
+        Product(
+            3, "Keyboard", 15_000L, "Mechanical keyboard",
+            "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=800"
+        ),
+        Product(
+            4, "Mouse", 8_000L, "Wireless mouse",
+            "https://images.unsplash.com/photo-1527814050087-3793815479db?w=800"
+        )
     )
 
     Scaffold(
@@ -54,18 +67,7 @@ fun ProductListScreen(
                 key = { it.id }
             ) { product ->
 
-                Card {
-                    androidx.compose.foundation.layout.Column(
-                        modifier = Modifier
-                            .padding(12.dp)
-                            .clickable(onClick = onCartClick),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Text(text = product.name)
-                        Text(text = product.description)
-                        Text(text = "₹${product.price}")
-                    }
-                }
+                ProductItem(product, onCartClick, modifier = Modifier)
             }
         }
     }
