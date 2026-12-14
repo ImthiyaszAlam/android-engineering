@@ -67,7 +67,7 @@ fun ProductListScreen(
                 key = { it.id }
             ) { product ->
 
-                ProductItem(product, onCartClick, modifier = Modifier)
+                ProductItem(product, { onCartClick() }, modifier = Modifier)
             }
         }
     }
