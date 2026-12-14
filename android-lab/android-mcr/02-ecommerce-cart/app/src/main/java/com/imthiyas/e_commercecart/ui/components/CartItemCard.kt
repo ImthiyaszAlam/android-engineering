@@ -50,7 +50,7 @@ fun CartItemCard(
             )
             Spacer(modifier = Modifier.height(8.dp))
 
-            Column() {
+            Column(horizontalAlignment = Alignment.End) {
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = onDecrease) {
