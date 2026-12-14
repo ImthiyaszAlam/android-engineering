@@ -12,10 +12,13 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.imthiyas.e_commercecart.data.dto.Product
 import com.imthiyas.e_commercecart.ui.components.ProductItem
 import com.imthiyas.e_commercecart.ui.viewmodel.CartViewModel
@@ -45,10 +48,17 @@ fun ProductListScreen(
         )
     )
 
+    val uiState by vm.uiState.collectAsStateWithLifecycle()
+
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(text = "Products") }
+                title = { Text(text = "Products") },
+                actions = {
+                    TextButton(onClick = onCartClick) {
+                        Text("Cart (${uiState.cartItems.sumOf { it.quantity }})")
+                    }
+                }
             )
         }
     ) { paddingValues ->
@@ -67,7 +77,7 @@ fun ProductListScreen(
                 key = { it.id }
             ) { product ->
 
-                ProductItem(product, { onCartClick() }, modifier = Modifier)
+                ProductItem(product,  onAddToCart = { vm.addToCart(product) }, modifier = Modifier)
             }
         }
     }

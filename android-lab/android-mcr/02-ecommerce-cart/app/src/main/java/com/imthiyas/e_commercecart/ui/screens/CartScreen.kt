@@ -1,9 +1,16 @@
 package com.imthiyas.e_commercecart.ui.screens
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -16,10 +23,15 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
+import com.imthiyas.e_commercecart.ui.components.CartItemCard
+import com.imthiyas.e_commercecart.ui.components.PriceSummaryCard
 import com.imthiyas.e_commercecart.ui.viewmodel.CartViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -28,6 +40,10 @@ fun CartScreen(
     vm: CartViewModel,
     onBackClick: () -> Unit
 ) {
+
+
+    val uiState by vm.uiState.collectAsStateWithLifecycle()
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -43,44 +59,49 @@ fun CartScreen(
         }
 
     ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .padding(all = 16.dp)
-                .padding(paddingValues)
 
-        ) {
-
-            Card(
+        if (uiState.cartItems.isEmpty()) {
+            Box(
                 modifier = Modifier
-
-                    .fillMaxWidth()
-                    .clip(shape = RoundedCornerShape(8.dp)),
-                elevation = CardDefaults.cardElevation(defaultElevation = 5.dp)
+                    .fillMaxSize()
+                    .padding(paddingValues),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(text = "Your cart is empty!")
+            }
+        } else {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(paddingValues)
+                    .padding(horizontal = 16.dp)
+                    .padding(top = 16.dp)
             ) {
 
-                Column(modifier = Modifier.padding(16.dp)) {
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(
+                        items = uiState.cartItems,
+                        key = { it.product.id }
+                    ) { item ->
+                        CartItemCard(
+                            item,
+                            onIncrease = { vm.increaseQuantity(item.product.id) },
+                            onDecrease = { vm.decreaseQuantity(item.product.id) },
+                            onRemove = { vm.removeFromCart(item.product.id) }
+                        )
 
-
-                    Row() {
-                        AsyncImage(model = "", contentDescription = null)
-                        Column() {
-                            Text(text = "Products")
-                            Row() {
-                                Text(text = "Products")
-                                Text(text = "Products")
-                            }
-                            Text(text = "Price Details")
-
-                            Row() {
-                                Text(text = "Products", modifier = Modifier.weight(1f))
-                                Text(text = "Products", modifier = Modifier.weight(1f))
-                            }
-
-                        }
                     }
                 }
-            }
 
+                Spacer(modifier = Modifier.height(16.dp))
+
+                PriceSummaryCard(
+                    subTotal = uiState.priceSummary.subtotal,
+                    discount = uiState.priceSummary.discount,
+                    deliveryFee = uiState.priceSummary.deliveryFee,
+                    grandTotal = uiState.priceSummary.grandTotal
+                )
+            }
         }
     }
 }
