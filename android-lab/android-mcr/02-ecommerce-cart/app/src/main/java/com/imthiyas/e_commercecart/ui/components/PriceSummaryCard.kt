@@ -1,5 +1,6 @@
 package com.imthiyas.e_commercecart.ui.components
 
+import android.widget.Button
 import android.widget.Space
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -25,6 +26,7 @@ fun PriceSummaryCard(
     discount: Long,
     deliveryFee: Long,
     grandTotal: Long,
+    onCheckoutClick: () -> Unit
 ) {
 
     Card(shape = RoundedCornerShape(8.dp)) {
@@ -55,6 +57,15 @@ fun PriceSummaryCard(
                     style = MaterialTheme.typography.bodyLarge,
                     text = "₹${"%.2f".format(grandTotal / 100.0)}"
                 )
+            }
+
+            androidx.compose.material3.Button(
+                onClick = onCheckoutClick,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp)
+            ) {
+                Text(text = "Proceed to Checkout")
             }
 
         }

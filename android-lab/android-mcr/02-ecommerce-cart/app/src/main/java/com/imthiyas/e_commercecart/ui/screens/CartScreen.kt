@@ -78,7 +78,10 @@ fun CartScreen(
                     .padding(top = 16.dp)
             ) {
 
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                LazyColumn(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
                     items(
                         items = uiState.cartItems,
                         key = { it.product.id }
@@ -99,7 +102,8 @@ fun CartScreen(
                     subTotal = uiState.priceSummary.subtotal,
                     discount = uiState.priceSummary.discount,
                     deliveryFee = uiState.priceSummary.deliveryFee,
-                    grandTotal = uiState.priceSummary.grandTotal
+                    grandTotal = uiState.priceSummary.grandTotal,
+                    onCheckoutClick = {}
                 )
             }
         }
