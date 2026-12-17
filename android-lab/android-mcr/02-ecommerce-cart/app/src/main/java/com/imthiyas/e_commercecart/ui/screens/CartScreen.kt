@@ -38,7 +38,8 @@ import com.imthiyas.e_commercecart.ui.viewmodel.CartViewModel
 @Composable
 fun CartScreen(
     vm: CartViewModel,
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    onCheckoutClick: () -> Unit,
 ) {
 
 
@@ -103,7 +104,7 @@ fun CartScreen(
                     discount = uiState.priceSummary.discount,
                     deliveryFee = uiState.priceSummary.deliveryFee,
                     grandTotal = uiState.priceSummary.grandTotal,
-                    onCheckoutClick = {}
+                    onCheckoutClick = onCheckoutClick
                 )
             }
         }
