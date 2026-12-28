@@ -18,8 +18,13 @@ import io.github.sceneview.loaders.ModelLoader
 import com.google.android.filament.Engine
 import com.imthiyas.threedmodelviewer.data.PlacedModel
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalContext
+import com.imthiyas.threedmodelviewer.data.GlbLabelParser
+
 @Composable
 fun ModelContainer(
     placedModel: PlacedModel,
@@ -30,14 +35,31 @@ fun ModelContainer(
     onClose: () -> Unit,
     onMove: (Float, Float) -> Unit,
 ) {
+    val context = LocalContext.current
+
     val density = LocalDensity.current
+    val labels = remember(placedModel.model.assetPath) {
+        GlbLabelParser.parse(
+            context = context,
+            assetPath = placedModel.model.assetPath
+        )
+    }
+
+    LaunchedEffect(labels) {
+        android.util.Log.d(
+            "MODEL_LABELS",
+            "${placedModel.model.name}: ${labels.size} labels found"
+        )
+    }
+
+
 
     Box(
         modifier = Modifier
             .offset {
                 IntOffset(
-                    placedModel.xDp.dp.roundToPx(),
-                    placedModel.yDp.dp.roundToPx()
+                    with(density) { placedModel.xDp.dp.roundToPx() },
+                    with(density) { placedModel.yDp.dp.roundToPx() }
                 )
             }
             .width(placedModel.widthDp.dp)
@@ -66,8 +88,6 @@ fun ModelContainer(
                             change.consume()
 
                             if (!placedModel.isInteractionMode) {
-                                val dx = dragAmount.x / density.density
-                                val dy = dragAmount.y / density.density
                                 onMove(
                                     dragAmount.x / density.density,
                                     dragAmount.y / density.density
@@ -95,24 +115,89 @@ fun ModelContainer(
 
             // Independent 3D viewport
             key(placedModel.instanceId) {
-                SceneView(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(4.dp),
-                    engine = engine,
-                    modelLoader = modelLoader,
-                    stage = SceneStage.Studio
-                ) {
-                    val instance = rememberModelInstance(
-                        modelLoader,
-                        placedModel.model.assetPath
-                    )
 
-                    instance?.let {
-                        ModelNode(
-                            modelInstance = it,
-                            scaleToUnits = 0.4f
+                Box() {
+
+
+                    SceneView(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(4.dp),
+                        engine = engine,
+                        modelLoader = modelLoader,
+                        stage = SceneStage.Studio
+                    )
+                    {
+                        val instance = rememberModelInstance(
+                            modelLoader,
+                            placedModel.model.assetPath
                         )
+
+                        instance?.let { model ->
+
+                            ModelNode(
+                                modelInstance = model,
+                                scaleToUnits = 0.4f,
+                                content = {
+
+                                    if (placedModel.areLabelsVisible) {
+
+                                        val connectorMaterial = remember(materialLoader) {
+                                            materialLoader.createColorInstance(Color.Yellow)
+                                        }
+
+                                        labels.forEach { label ->
+
+                                            val anchorPosition = io.github.sceneview.math.Position(
+                                                label.x,
+                                                label.y,
+                                                label.z
+                                            )
+
+                                            // Offset label from its corresponding component
+                                            val labelPosition = io.github.sceneview.math.Position(
+                                                label.x + 0.25f,
+                                                label.y + 0.15f,
+                                                label.z
+                                            )
+
+                                            // Connector from component to label
+                                            TubeNode(
+                                                points = listOf(
+                                                    anchorPosition,
+                                                    labelPosition
+                                                ),
+                                                radius = 0.003f,
+                                                materialInstance = connectorMaterial
+                                            )
+
+                                            // Individual component label
+                                            TextNode(
+                                                text = label.text,
+                                                position = labelPosition,
+                                                widthMeters = 0.5f,
+                                                heightMeters = 0.12f,
+                                                fontSize = 36f,
+                                                textColor = android.graphics.Color.WHITE,
+                                                backgroundColor = android.graphics.Color.BLACK
+                                            )
+                                        }
+                                    }
+                                }
+                            )
+                        }
+                    }
+
+
+                    if (placedModel.areLabelsVisible) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.9f))
+                                .padding(8.dp)
+                        ) {
+
+                        }
                     }
                 }
             }
